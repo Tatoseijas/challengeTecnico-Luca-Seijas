@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0f;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.game-shell {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.game-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+  color: #e0d6f5;
+  text-align: center;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+.game-title span {
+  color: #a78bfa;
+}
+
+.scoreboard {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.score-card {
+  background: #13111f;
+  border: 1px solid #2a2640;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+.score-card__label {
+  font-size: 0.6rem;
+  color: #6b6a85;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.score-card__value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.5rem;
+  color: #e0d6f5;
+  line-height: 1;
+}
+.score-card__value--accent {
+  color: #a78bfa;
+}
+.score-card__value--timer {
+  color: #34d399;
+}
+.score-card__value--timer.urgent {
+  color: #f87171;
+  animation: pulse 0.6s ease-in-out infinite;
+}
+.score-card__value--status {
+  font-size: 0.55rem;
+  padding-top: 0.3rem;
+  color: #6b6a85;
+}
+
+.countdown-display {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.4rem, 7vw, 2.2rem);
+  color: #f5d0a9;
+  text-align: center;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-click {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #fff;
+  background: radial-gradient(circle at 40% 35%, #7c3aed, #4c1d95);
+  box-shadow:
+    0 0 0 6px #2a1860,
+    0 8px 0 8px #1e1040,
+    0 12px 30px rgba(124, 58, 237, 0.4);
+  transform: translateY(0);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.btn-click:enabled:hover {
+  background: radial-gradient(circle at 40% 35%, #8b5cf6, #5b21b6);
+}
+.btn-click:enabled:active {
+  transform: translateY(6px);
+  box-shadow:
+    0 0 0 6px #2a1860,
+    0 2px 0 6px #1e1040,
+    0 4px 12px rgba(124, 58, 237, 0.3);
+}
+.btn-click:disabled {
+  background: radial-gradient(circle at 40% 35%, #3a3354, #1e1a33);
+  box-shadow:
+    0 0 0 6px #1a1830,
+    0 8px 0 8px #111025,
+    0 12px 20px rgba(0, 0, 0, 0.3);
+  color: #5a5474;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  padding: 0.8rem 2rem;
+  border: 1px solid #4c1d95;
+  border-radius: 6px;
+  background: transparent;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  color: #a78bfa;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-start:enabled:hover {
+  background: #1e1040;
+  color: #c4b5fd;
+}
+.btn-start:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.highscore-flash {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: #fbbf24;
+  text-align: center;
+  letter-spacing: 0.08em;
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
