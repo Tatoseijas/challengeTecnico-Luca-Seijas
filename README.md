@@ -1,62 +1,27 @@
-# challengeTecnico-Luca-Seijas
+# JuegoContador
 
+Jugá contra vos mismo: clickeá el botón la mayor cantidad de veces posible en 5 segundos e intentá superar tu récord.
 
+---
 
-Aplicación desarrollada en React para medir la velocidad de clicks del usuario en 5 segundos.
+## Cómo jugar
 
+1. Presionás **INICIAR**.
+2. Aparece una cuenta regresiva: **Preparados → Listos → Ya**.
+3. Cuando aparece **Ya**, el botón grande se habilita — clickealo tan rápido como puedas.
+4. Tenés **5 segundos**. El tiempo restante y tu puntaje se muestran en pantalla.
+5. Al terminar, si superaste tu récord, aparece **★ NUEVO RÉCORD ★**.
 
+---
 
-\## ⚙️ Cómo ejecutar el proyecto localmente
+## Cómo correrlo
 
-
-
-1\. \*\*Instalar dependencias\*\*:
-
-&#x20;  Ejecuta en la terminal de VS Code:
-
-&#x20;  ```bash
-
-&#x20;  npm install
-
-2\. Iniciar la aplicación:
-
-
-
-Bash
-
+Necesitás tener instalado [Node.js](https://nodejs.org/) v18 o superior.
+```bash
+npm create vite@latest juego-contador -- --template react
+cd juego-contador
+npm install
 npm run dev
+```
 
-3\. Ver en el navegador:
-
-Abre http://localhost:5173.
-
-
-
-🛠️ Tecnologías
-
-React (Componentes funcionales y Hooks)
-
-
-
-CSS3 (Variables, Flexbox y Animaciones)
-
-
-
-Vite (Entorno de desarrollo)
-
-
-
-💡 Consideraciones técnicas
-
-Se utilizó useRef para el manejo del intervalo del tiempo para asegurar precisión y evitar clics fantasma.
-
-
-
-El juego utiliza una arquitectura de estados (IDLE, PREPARING, PLAYING, FINISHED) para garantizar que los botones solo funcionen en el momento adecuado.
-
-
-
-
-
-¡Listo! Con esto el juego debería funcionarte perfecto y verse muy bien. Solo dale
-
+Abrí [http://localhost:5173](http://localhost:5173) en tu navegador y listo.
